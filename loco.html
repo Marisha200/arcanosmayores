@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Capítulo 1 – El Loco (Arcano 0) | Curso de Tarot Interactivo</title>
+<style>
+  :root{
+    --bg:#0f0f12; --panel:#17181c; --panel-2:#1e2026; --accent:#ffb703; --accent-2:#fb8500; --ok:#22c55e; --warn:#ef4444; --muted:#a8b3cf; --text:#e5e7eb; --link:#93c5fd;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0; font-family: system-ui,-apple-system,Segoe UI,Roboto,Inter,Ubuntu,Calibri,Arial,sans-serif;
+    background: radial-gradient(1200px 800px at 10% 0%, #14161b 0%, var(--bg) 60%),
+               radial-gradient(1200px 800px at 100% 10%, #101318 0%, #0d0e11 60%);
+    color:var(--text); line-height:1.55; letter-spacing:.2px;
+  }
+  header{
+    position:sticky; top:0; z-index:40; backdrop-filter: blur(8px);
+    background: color-mix(in srgb, var(--bg) 90%, transparent); border-bottom:1px solid #23252d;
+  }
+  .wrap{max-width:1100px; margin:0 auto; padding:20px}
+  h1{font-size:clamp(1.6rem,2.5vw,2.2rem); margin:.4rem 0 0.7rem;}
+  h2{font-size:clamp(1.2rem,2vw,1.5rem); margin:1.5rem 0 .6rem}
+  h3{font-size:1.06rem; margin:1rem 0 .5rem; color:#f3f4f6}
+  p{margin:.6rem 0}
+  a{color:var(--link)}
+  .card{background:linear-gradient(180deg,var(--panel),var(--panel-2)); border:1px solid #252832; border-radius:16px; padding:18px; box-shadow: 0 6px 18px rgba(0,0,0,.25)}
+  .grid{display:grid; gap:16px}
+  .grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .grid.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  @media (max-width:900px){.grid.cols-2,.grid.cols-3{grid-template-columns:1fr}}
+  .badge{display:inline-flex; gap:.4rem; align-items:center; font-size:.88rem; color:#111; background:linear-gradient(180deg,var(--accent),var(--accent-2)); padding:.35rem .65rem; border-radius:999px; font-weight:700}
+  .muted{color:var(--muted)}
+  .kpi{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+  .kpi .chip{background:#22252e; padding:.45rem .7rem; border-radius:999px; border:1px solid #2a2e39}
+  .progress{width:100%; height:14px; background:#1a1d25; border:1px solid #2a2e39; border-radius:999px; overflow:hidden}
+  .progress>.bar{height:100%; width:0%; background: linear-gradient(90deg,var(--accent) 0%, var(--accent-2) 80%); transition:width .4s ease}
+  .btn{cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border:1px solid #2c303b; background:#22252e; color:#eaeef7; border-radius:12px; padding:.6rem .9rem; font-weight:600}
+  .btn.primary{background:linear-gradient(180deg,var(--accent),var(--accent-2)); color:#111; border-color:#7a4b00}
+  .btn.ghost{background:transparent}
+  .btn:disabled{opacity:.55; cursor:not-allowed}
+  .pill{display:inline-flex; gap:.35rem; align-items:center; padding:.25rem .5rem; border-radius:8px; background:#1f2230; border:1px solid #2a2e39; font-size:.82rem}
+  .table{width:100%; border-collapse:separate; border-spacing:0; overflow:hidden; border-radius:12px; border:1px solid #2a2e39}
+  .table th,.table td{padding:10px 12px; text-align:left}
+  .table thead th{background:#22252e; color:#cbd5e1; font-weight:700}
+  .table tbody tr:nth-child(odd){background:#191c24}
+  .table tbody tr:nth-child(even){background:#151821}
+  .ok{color:var(--ok)} .warn{color:var(--warn)}
+  .input, select, textarea{width:100%; background:#12141a; color:#e5e7eb; border:1px solid #2a2e39; padding:.6rem .7rem; border-radius:10px}
+  .hint{font-size:.9rem; color:#cbd5e1}
+  .notice{border-left:4px solid var(--accent); padding:.75rem 1rem; background:#161922; border-radius:10px}
+  .divider{height:1px; background:#262a34; margin:16px 0}
+  .xp{font-weight:800}
+  .sticky-cta{position:sticky; bottom:10px; display:flex; gap:10px; justify-content:flex-end;}
+  /* Tabs + Lecture (book mode) */
+  .tabs{display:flex; gap:8px; margin:12px 0 6px}
+  .tab{cursor:pointer; border:1px solid #2a2e39; background:#1c1f27; color:#dbe2f2; padding:.5rem .8rem; border-radius:999px; font-weight:700}
+  .tab.active{background:linear-gradient(180deg,var(--accent),var(--accent-2)); color:#111; border-color:#7a4b00}
+  .tab-content{display:none}
+  .tab-content.active{display:block}
+
+  /* Lecture stepper */
+  #lecture .lecture-wrap{position:relative; min-height:280px}
+  #lecture .slide{display:none; animation:fade .25s ease}
+  #lecture .slide.active{display:block}
+  #lecture .controls{display:flex; align-items:center; gap:8px; justify-content:space-between; margin-top:10px}
+  #lecture .counter{font-size:.92rem; color:var(--muted)}
+  #lecture .lecture-progress{width:100%; height:10px; background:#1a1d25; border:1px solid #2a2e39; border-radius:999px; overflow:hidden}
+  #lecture .lecture-progress>.bar{height:100%; width:0%; background: linear-gradient(90deg,var(--link) 0%, var(--accent) 80%); transition:width .3s ease}
+  #lecture .toc{margin:.4rem 0 1rem}
+  #lecture .toc .pill{cursor:pointer}
+  @keyframes fade{from{opacity:.6; transform:translateY(4px)} to{opacity:1; transform:translateY(0)}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap">
+      <div>
+        <div class="badge">🃏 Capítulo 1: El Viaje Comienza – El Loco (Arcano 0)</div>
+        <div class="muted" style="margin-top:.25rem">Curso de Tarot Interactivo • Arcanos Mayores</div>
+      </div>
+      <div class="kpi">
+        <div class="chip">📚 Capítulo <strong>1/22</strong></div>
+        <div class="chip">⚡ XP: <span id="xp" class="xp">0</span> / 1000</div>
+        <button class="btn ghost" id="btn-reset">Reiniciar progreso</button>
+        <button class="btn" id="btn-print">Imprimir / PDF</button>
+      </div>
+    </div>
+    <div class="progress" style="margin-top:10px"><div class="bar" id="progress-bar"></div></div>
+  </div>
+</header>
+
+<main class=\"wrap\" id=\"app\">
+  <nav class=\"tabs\" id=\"tabs\">
+    <button class=\"tab active\" data-tab=\"clase\">📖 Clase</button>
+    <button class=\"tab\" data-tab=\"practica\">🎯 Práctica</button>
+  </nav>
+
+  <div id=\"tab-clase\" class=\"tab-content active\">
+    <section id=\"lecture\" class=\"card\">
+      <h1>📖 Clase: El Loco (Arcano 0)</h1>
+      <p class=\"muted\">Leé esta lección capítulo por capítulo. Después pasás a la sección de Práctica para jugar y evaluar lo aprendido.</p>
+      <div class=\"toc grid cols-3\">
+        <span class=\"pill\" data-goto=\"0\">1. Cuento: el primer paso</span>
+        <span class=\"pill\" data-goto=\"1\">2. Arquetipo y el 0</span>
+        <span class=\"pill\" data-goto=\"2\">3. Iconografía</span>
+        <span class=\"pill\" data-goto=\"3\">4. Luz y sombra</span>
+        <span class=\"pill\" data-goto=\"4\">5. Correspondencias</span>
+        <span class=\"pill\" data-goto=\"5\">6. Preguntas guía</span>
+        <span class=\"pill\" data-goto=\"6\">7. Prácticas vivenciales</span>
+        <span class=\"pill\" data-goto=\"7\">8. Errores frecuentes</span>
+      </div>
+
+      <div class=\"lecture-wrap\">
+        <article class=\"slide active\">
+          <h2>1) Cuento: el primer paso</h2>
+          <p>Dicen que el mundo empieza donde se termina el mapa. Ahí está el Loco, de pie en el borde, con una rosa blanca en la mano y el sol dándole de lleno en la cara. No sabe qué va a pasar y, sin embargo, algo en vos reconoce ese instante: el segundo previo a animarte. El perro ladra —no para frenarte, sino para recordarte que estás viva/o— y la mochila liviana guarda sólo lo justo: experiencia destilada, no lastre. El precipicio no es amenaza sino portal. Cuando el Loco avanza, la realidad se organiza alrededor de su confianza.</p>
+          <p><em>Clave:</em> este Arcano enseña que el viaje auténtico se inicia antes del plan. Primero es el <strong>sí</strong>; después, el paso.</p>
+        </article>
+
+        <article class=\"slide\">
+          <h2>2) Arquetipo y el número 0</h2>
+          <p>El 0 no es la nada: es <strong>potencial puro</strong>, el espacio fértil antes de la forma. El Loco es el arquetipo del <em>comienzo radical</em> y de la mente principiante (<em>shoshin</em>): curiosidad sin prejuicio, apertura sin cálculo. Representa libertad, inocencia y la capacidad de confiar en la vida incluso cuando el guion no existe.</p>
+          <ul>
+            <li><strong>Actitud:</strong> decir «sí» a la experiencia.</li>
+            <li><strong>Movimiento:</strong> avanzar ligero, sin apegos.</li>
+            <li><strong>Aprendizaje:</strong> el error como parte del camino.</li>
+          </ul>
+        </article>
+
+        <article class=\"slide\">
+          <h2>3) Iconografía esencial</h2>
+          <ul>
+            <li>🐕 <strong>Perro</strong>: instinto/guardián. Te avisa de excesos y te empuja a jugar.</li>
+            <li>🎒 <strong>Mochila</strong>: saberes previos comprimidos. Llevá lo que sirve; soltá lo que pesa.</li>
+            <li>🌹 <strong>Rosa blanca</strong>: pureza de intención; actuar sin segundas.</li>
+            <li>⛰ <strong>Precipicio</strong>: borde creativo. Donde otros ven riesgo, vos ves portal.</li>
+            <li>☀ <strong>Sol</strong>: conciencia clara, alegría como brújula.</li>
+            <li>👒 <strong>Sombrero/pluma</strong>: ligereza mental, chispa de inspiración.</li>
+          </ul>
+          <p class=\"hint\">Lectura práctica: si estos símbolos aparecen resaltados en tu visión de la carta, la clave suele ser la <em>intención</em> y el <em>timing</em>, más que el plan detallado.</p>
+        </article>
+
+        <article class=\"slide\">
+          <h2>4) Luz y sombra</h2>
+          <div class=\"grid cols-2\">
+            <div class=\"card\">
+              <h3>☀ En luz</h3>
+              <ul>
+                <li>Confianza creativa; empezar aunque no esté todo listo.</li>
+                <li>Frescura, humor, capacidad de reinventarte.</li>
+                <li>Viajes, mudanzas, emprendimientos que encienden.</li>
+              </ul>
+            </div>
+            <div class=\"card\">
+              <h3>🌑 En sombra</h3>
+              <ul>
+                <li>Impulsividad, caos, «salto» sin mirar nada.</li>
+                <li>Negación de responsabilidades; prometer y no sostener.</li>
+                <li>Naif peligroso: confiar en cualquiera/cualquier cosa.</li>
+              </ul>
+            </div>
+          </div>
+          <p class=\"hint\">Pregunta clave del Loco: «¿Estoy diciendo <strong>sí</strong> a la vida o escapando de algo?»</p>
+        </article>
+
+        <article class=\"slide\">
+          <h2>5) Correspondencias</h2>
+          <table class=\"table\">
+            <thead><tr><th>Campo</th><th>Correspondencia</th></tr></thead>
+            <tbody>
+              <tr><td>Elemento</td><td>Aire</td></tr>
+              <tr><td>Planeta</td><td>Urano</td></tr>
+              <tr><td>Signo</td><td>Acuario (afinidad)</td></tr>
+              <tr><td>Letra hebrea</td><td>Aleph (aliento/espacio)</td></tr>
+              <tr><td>Número</td><td>0 (potencial, vacío fértil)</td></tr>
+              <tr><td>Palabras clave</td><td>Inicio, libertad, confianza, juego, riesgo consciente</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class=\"slide\">
+          <h2>6) Preguntas guía para lecturas</h2>
+          <ul>
+            <li>¿Qué pide empezar con ligereza y curiosidad?</li>
+            <li>¿Qué equipaje (creencias, miedos) puedo soltar hoy?</li>
+            <li>Si digo «sí», ¿cuál es el primer paso simple y concreto?</li>
+            <li>¿Qué señales (perro) me cuidan del exceso?</li>
+            <li>¿Mi intención es limpia (rosa blanca) o hay ruido?</li>
+          </ul>
+        </article>
+
+        <article class=\"slide\">
+          <h2>7) Prácticas vivenciales</h2>
+          <ol>
+            <li><strong>Salto de fe micro</strong>: elegí una acción que postergás por miedo tonto (mensaje, mail, inscripción) y hacela hoy. Observá qué pasa.</li>
+            <li><strong>Respiración Aleph</strong>: 4 inhalar – 4 sostener – 6 exhalar, 7 ciclos. Visualizá que soltás peso de la mochila.</li>
+            <li><strong>Diario del viajero</strong>: escribí 10 líneas empezando por «Si confío, hoy…».</li>
+          </ol>
+        </article>
+
+        <article class=\"slide\">
+          <h2>8) Errores frecuentes</h2>
+          <ul>
+            <li>Confundir libertad con capricho.</li>
+            <li>Idealizar «lo nuevo» y despreciar procesos en curso.</li>
+            <li>Leer el Loco siempre como «viaje» literal.</li>
+            <li>Olvidar el rol del perro: el instinto también protege.</li>
+          </ul>
+          <p><em>Resumen:</em> El Loco no es irresponsable por naturaleza; es <strong>responsable de su propia verdad</strong>. El desafío es calibrar impulso con presencia.</p>
+        </article>
+      </div>
+
+      <div class=\"controls\">
+        <button class=\"btn\" id=\"prev-slide\">⟵ Anterior</button>
+        <div class=\"counter\"><span id=\"slide-num\">1</span> / <span id=\"slide-total\">8</span></div>
+        <button class=\"btn primary\" id=\"next-slide\">Siguiente ⟶</button>
+      </div>
+      <div class=\"lecture-progress\" style=\"margin-top:8px\"><div class=\"bar\" id=\"lecture-bar\"></div></div>
+    </section>
+  </div>
+
+  <div id=\"tab-practica\" class=\"tab-content\">
+    
+  <section class="card">
+    <h1>🚀 Introducción épica: El llamado del viaje</h1>
+    <p>
+      «En el borde del precipicio, un joven valiente da el primer paso hacia lo desconocido…»
+      Bienvenida/o a esta aventura a través de los 22 Arcanos Mayores. Como <strong>El Loco</strong>,
+      hoy empezás tu camino: cada símbolo es una pista y cada ejercicio, un pedacito de tu propia transformación.
+    </p>
+    <div class="notice">
+      <strong>🎯 Objetivo del capítulo:</strong> comprender la energía del Arcano 0, sus símbolos clave y aplicarla a casos reales.
+      <br/>Completá actividades para ganar XP y desbloquear el siguiente capítulo.
+    </div>
+  </section>
+
+  <section class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h2>📚 Historia del Tarot</h2>
+      <p class="muted">Conocé tus raíces antes de interpretar el presente.</p>
+      <h3>🧩 Quiz interactivo (50 XP)</h3>
+      <form id="quiz-form">
+        <label>¿En qué siglo aparecieron las primeras cartas de Tarot?
+          <select name="q1" class="input" required>
+            <option value="">Elegí…</option>
+            <option value="xii">Siglo XII</option>
+            <option value="xv">Siglo XV</option>
+            <option value="xviii">Siglo XVIII</option>
+          </select>
+        </label>
+        <div class="hint">💡 Pista: pensá en el Renacimiento italiano.</div>
+        <div class="divider"></div>
+
+        <label>¿Cuál fue el primer nombre del Tarot?
+          <select name="q2" class="input" required>
+            <option value="">Elegí…</option>
+            <option value="tarocchi">Tarocchi</option>
+            <option value="cartomancia">Cartomancia</option>
+            <option value="arcana">Arcana</option>
+          </select>
+        </label>
+        <div class="hint">💡 Pista: suena bastante italiano.</div>
+        <div class="divider"></div>
+
+        <label>¿Cuántos Arcanos Mayores componen el Tarot tradicional?
+          <select name="q3" class="input" required>
+            <option value="">Elegí…</option>
+            <option value="20">20</option>
+            <option value="22">22</option>
+            <option value="24">24</option>
+          </select>
+        </label>
+        <div class="divider"></div>
+
+        <button class="btn primary" type="submit">Corregir y sumar XP</button>
+        <span id="quiz-result" class="pill" style="margin-left:8px; display:none"></span>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>🤹‍♂️ El Loco – Ficha del Arcano</h2>
+      <div class="grid cols-2">
+        <div>
+          <table class="table">
+            <thead><tr><th>Aspecto</th><th>Significado</th></tr></thead>
+            <tbody>
+              <tr><td>Número</td><td>0 (potencial infinito, vacío fértil)</td></tr>
+              <tr><td>Elemento</td><td>Aire (libertad, ideas nuevas)</td></tr>
+              <tr><td>Planeta</td><td>Urano (innovación, despertar)</td></tr>
+              <tr><td>Signo</td><td>Acuario (originalidad, visión futura)</td></tr>
+              <tr><td>Palabra clave</td><td><strong>Nuevo comienzo</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>🎨 Simbolismo clave</h3>
+          <ul>
+            <li>🎒 <strong>Mochila</strong>: aprendizajes previos.</li>
+            <li>🌹 <strong>Rosa blanca</strong>: pureza de intención.</li>
+            <li>🐕 <strong>Perro</strong>: instinto que protege.</li>
+            <li>⛰ <strong>Precipicio</strong>: salto de fe.</li>
+            <li>☀ <strong>Sol</strong>: conciencia luminosa.</li>
+            <li>👒 <strong>Gorro</strong>: sabiduría oculta.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <h3>🔮 Interpretaciones rápidas</h3>
+      <div class="grid cols-2">
+        <div class="card">
+          <h3>Upright / Positivo</h3>
+          <ul>
+            <li>💖 Amor: aventura, apertura.</li>
+            <li>💼 Trabajo: comienzos, emprendimiento.</li>
+            <li>💰 Dinero: oportunidades nuevas.</li>
+            <li>🧘 Espiritualidad: despertar, camino nuevo.</li>
+            <li>🏥 Salud: renovación de hábitos.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Reversed / Desafío</h3>
+          <ul>
+            <li>💖 Impulsividad afectiva.</li>
+            <li>💼 Falta de planificación.</li>
+            <li>💰 Gastos impulsivos.</li>
+            <li>🧘 Desconexión del propósito.</li>
+            <li>🏥 Descuidos personales.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h2>🎮 Mini‑juego: «Empacá tu mochila espiritual» (hasta 140 XP)</h2>
+      <p>Elegí hasta <strong>5</strong> elementos para tu viaje. Cada uno suma XP y orienta tu estilo de lectura.</p>
+      <form id="pack-form">
+        <div class="grid cols-2">
+          <label class="pill"><input type="checkbox" name="pack" value="intuicion" data-xp="30" style="accent-color:var(--accent-2)"> 🔮 Intuición (+30 XP)</label>
+          <label class="pill"><input type="checkbox" name="pack" value="conocimiento" data-xp="25"> 📚 Conocimiento (+25 XP)</label>
+          <label class="pill"><input type="checkbox" name="pack" value="compasion" data-xp="35"> ❤ Compasión (+35 XP)</label>
+          <label class="pill"><input type="checkbox" name="pack" value="equilibrio" data-xp="30"> ⚖ Equilibrio (+30 XP)</label>
+          <label class="pill"><input type="checkbox" name="pack" value="fe" data-xp="40"> 🌟 Fe (+40 XP)</label>
+          <label class="pill"><input type="checkbox" name="pack" value="direccion" data-xp="25"> 🧭 Dirección (+25 XP)</label>
+          <label class="pill"><input type="checkbox" name="pack" value="proteccion" data-xp="30"> 🛡 Protección (+30 XP)</label>
+          <label class="pill"><input type="checkbox" name="pack" value="adaptabilidad" data-xp="35"> 🎭 Adaptabilidad (+35 XP)</label>
+        </div>
+        <div class="divider"></div>
+        <button class="btn primary" type="submit">Confirmar elección y sumar XP</button>
+        <span id="pack-result" class="pill" style="margin-left:8px; display:none"></span>
+        <div class="hint" style="margin-top:8px">🏆 Logros ocultos: «Equilibrio Perfecto» (Fe + Equilibrio) • «Maestro Intuitivo» (Intuición + Adaptabilidad)</div>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>🧠 Desafíos de interpretación</h2>
+      <p class="muted">Aplicá la energía del Loco en situaciones reales.</p>
+      <details class="card"><summary><strong>Desafío A</strong> — Dejar un trabajo estable para viajar (Upright) (50 XP)</summary>
+        <textarea id="ansA" rows="5" class="input" placeholder="Tu interpretación…"></textarea>
+        <div style="margin-top:8px"><button class="btn" data-action="saveA">Guardar y sumar XP</button> <span id="resA" class="pill" style="display:none"></span></div>
+      </details>
+      <details class="card"><summary><strong>Desafío B</strong> — Nueva relación con Loco invertido (50 XP)</summary>
+        <textarea id="ansB" rows="5" class="input" placeholder="Tu interpretación…"></textarea>
+        <div style="margin-top:8px"><button class="btn" data-action="saveB">Guardar y sumar XP</button> <span id="resB" class="pill" style="display:none"></span></div>
+      </details>
+      <details class="card"><summary><strong>Desafío C</strong> — Elección de carrera con Loco + Estrella (50 XP)</summary>
+        <textarea id="ansC" rows="5" class="input" placeholder="Tu interpretación…"></textarea>
+        <div style="margin-top:8px"><button class="btn" data-action="saveC">Guardar y sumar XP</button> <span id="resC" class="pill" style="display:none"></span></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="grid cols-2" style="margin-top:16px">
+    <div class="card">
+      <h2>🖌 Proyecto final del capítulo (200 XP)</h2>
+      <p>Elegí <em>una</em> actividad y completala.</p>
+      <form id="project-form">
+        <label class="pill"><input type="radio" name="project" value="story" required> 🎭 Storytelling (300 palabras)</label>
+        <label class="pill"><input type="radio" name="project" value="arte"> 🎨 Arte digital (reinterpretación del Loco)</label>
+        <label class="pill"><input type="radio" name="project" value="playlist"> 🎵 Playlist espiritual (7 canciones)</label>
+        <label class="pill"><input type="radio" name="project" value="diario"> 📱 Diario: 3 situaciones “modo Loco”</label>
+        <div class="divider"></div>
+        <textarea id="project-text" class="input" rows="6" placeholder="Pegá acá tu trabajo o descripción…"></textarea>
+        <div class="divider"></div>
+        <button class="btn primary" type="submit">Entregar proyecto y sumar XP</button>
+        <span id="project-result" class="pill" style="margin-left:8px; display:none"></span>
+      </form>
+    </div>
+
+    <div class="card">
+      <h2>💭 Reflexión personal</h2>
+      <p>Tómate un momento. No hay respuestas correctas o incorrectas.</p>
+      <div class="grid">
+        <label>¿En qué área de tu vida necesitás más «energía del Loco»?
+          <textarea id="r1" rows="3" class="input"></textarea>
+        </label>
+        <label>¿Cuándo diste tu último «salto de fe»? ¿Cómo te fue?
+          <textarea id="r2" rows="3" class="input"></textarea>
+        </label>
+        <label>Tu «mochila espiritual» hoy: tres cualidades.
+          <textarea id="r3" rows="3" class="input"></textarea>
+        </label>
+      </div>
+      <div style="margin-top:8px"><button class="btn" id="save-ref">Guardar reflexiones</button> <span id="ref-result" class="pill" style="display:none"></span></div>
+    </div>
+  </section>
+
+  <section class="card" style="margin-top:16px">
+    <h2>🏆 Insignias</h2>
+    <div id="badges" class="grid cols-3">
+      <div class="card"><strong>🎓 Estudiante dedicado</strong><br><span class="muted">Completá todas las secciones teóricas</span></div>
+      <div class="card"><strong>🎮 Maestro del juego</strong><br><span class="muted">Puntuación perfecta en mini‑juegos</span></div>
+      <div class="card"><strong>🌟 Intérprete nato</strong><br><span class="muted">Completá todos los desafíos</span></div>
+      <div class="card"><strong>🎨 Artista del alma</strong><br><span class="muted">Entregá el proyecto final</span></div>
+      <div class="card"><strong>👑 Maestro del Capítulo 1</strong><br><span class="muted">Obtené todas las insignias</span></div>
+    </div>
+  </section>
+
+  <div class="sticky-cta">
+    <button id="unlock" class="btn primary" disabled>🔒 Desbloquear Capítulo 2 (750 XP)</button>
+  </div>
+
+  <footer class="muted" style="margin:24px 0 60px">«El viaje de mil millas comienza con un solo paso»</footer>
+
+  </div>
+</main>
+
+<script>
+(function(){
+  const XP_MAX = 1000, XP_UNLOCK = 750;
+  const $ = (sel,root=document)=>root.querySelector(sel);
+  const $$ = (sel,root=document)=>Array.from(root.querySelectorAll(sel));
+  const storeKey = 'curso-tarot-cap1-loco-v1';
+  const state = Object.assign({xp:0, done:{}, answers:{}, badges:{}}, JSON.parse(localStorage.getItem(storeKey)||'{}'));
+
+  const xpEl = $('#xp');
+  const bar = $('#progress-bar');
+  const unlock = $('#unlock');
+
+  function save(){ localStorage.setItem(storeKey, JSON.stringify(state)); }
+  function setXP(x){ state.xp = Math.max(0, Math.min(XP_MAX, x)); xpEl.textContent = state.xp; bar.style.width = (state.xp/XP_MAX*100).toFixed(1)+'%'; unlock.disabled = state.xp < XP_UNLOCK; save(); }
+  setXP(state.xp||0);
+
+  // Print & Reset
+  $('#btn-print').addEventListener('click', ()=>window.print());
+  $('#btn-reset').addEventListener('click', ()=>{ if(confirm('¿Reiniciar todo tu progreso?')){ localStorage.removeItem(storeKey); location.reload(); }});
+
+  // QUIZ
+  (function(){
+    const form = $('#quiz-form');
+    const result = $('#quiz-result');
+    const correct = {q1:'xv', q2:'tarocchi', q3:'22'};
+    if(state.done.quiz){ // restore selections
+      Object.entries(state.answers.quiz||{}).forEach(([k,v])=>{ const el = form.elements[k]; if(el) el.value = v; });
+      result.style.display='inline-flex'; result.textContent = '✔ Quiz ya completado (+50 XP)';
+    }
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if(state.done.quiz) return;
+      const a1 = form.q1.value, a2 = form.q2.value, a3 = form.q3.value;
+      const ok = (a1===correct.q1 && a2===correct.q2 && a3===correct.q3);
+      result.style.display='inline-flex';
+      if(ok){ setXP(state.xp + 50); result.textContent='✔ ¡Perfecto! +50 XP'; state.badges.student=true; }
+      else{ result.textContent='⚠ Revisá tus respuestas (todas deben ser correctas)'; return; }
+      state.done.quiz = true; state.answers.quiz = {q1:a1,q2:a2,q3:a3}; save(); updateBadges();
+    });
+  })();
+
+  // PACK MINI-GAME
+  (function(){
+    const form = $('#pack-form');
+    const res = $('#pack-result');
+    // restore
+    if(state.done.pack){
+      $$('#pack-form input[type="checkbox"]').forEach(cb=>{ if((state.answers.pack||[]).includes(cb.value)) cb.checked = true; });
+      res.style.display='inline-flex'; res.textContent='✔ Mochila guardada';
+    }
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault();
+      if(state.done.pack) return;
+      const checked = $$('#pack-form input[type="checkbox"]:checked');
+      if(checked.length===0){ res.style.display='inline-flex'; res.textContent='⚠ Elegí al menos uno'; return; }
+      if(checked.length>5){ res.style.display='inline-flex'; res.textContent='⚠ Máximo 5 elementos'; return; }
+      let gained = 0; const picks=[];
+      checked.forEach(cb=>{ gained += Number(cb.dataset.xp||0); picks.push(cb.value); });
+      // Logros ocultos
+      if(picks.includes('fe') && picks.includes('equilibrio')) gained += 10; // Equilibrio Perfecto bonus
+      if(picks.includes('intuicion') && picks.includes('adaptabilidad')) gained += 10; // Maestro Intuitivo bonus
+      if(gained>140) gained = 140; // cap
+      setXP(state.xp + gained);
+      res.style.display='inline-flex'; res.textContent=`✔ Guardado (+${gained} XP)`;
+      state.done.pack = true; state.answers.pack = picks; save(); updateBadges();
+    });
+  })();
+
+  // CHALLENGES A/B/C (50 XP c/u)
+  [['A','ansA','resA'],['B','ansB','resB'],['C','ansC','resC']].forEach(([key,taId,resId])=>{
+    const ta = document.getElementById(taId); const res = document.getElementById(resId);
+    if(state.done['chal'+key]){ ta.value = state.answers['chal'+key]||''; res.style.display='inline-flex'; res.textContent='✔ Guardado (+50 XP)'; }
+    document.querySelector(`[data-action="save${key}"]`).addEventListener('click', ()=>{
+      if(state.done['chal'+key]) return;
+      if((ta.value||'').trim().length < 80){ res.style.display='inline-flex'; res.textContent='⚠ Mínimo ~80 caracteres'; return; }
+      setXP(state.xp + 50); res.style.display='inline-flex'; res.textContent='✔ Guardado (+50 XP)';
+      state.done['chal'+key] = true; state.answers['chal'+key] = ta.value; save(); updateBadges();
+    });
+  });
+
+  // PROJECT (200 XP)
+  (function(){
+    const form = $('#project-form'); const res = $('#project-result'); const txt = $('#project-text');
+    if(state.done.project){ const chosen = state.answers.project||{}; if(chosen.type){ form.querySelector(`[name="project"][value="${chosen.type}"]`).checked = true; } txt.value = chosen.text||''; res.style.display='inline-flex'; res.textContent='✔ Proyecto entregado (+200 XP)'; }
+    form.addEventListener('submit', (e)=>{
+      e.preventDefault(); if(state.done.project) return;
+      const type = form.project.value; const text = (txt.value||'').trim();
+      if(!type){ res.style.display='inline-flex'; res.textContent='⚠ Elegí una actividad'; return; }
+      if(text.length < 150){ res.style.display='inline-flex'; res.textContent='⚠ Adjuntá o pegá al menos ~150 caracteres'; return; }
+      setXP(state.xp + 200); res.style.display='inline-flex'; res.textContent='✔ Proyecto entregado (+200 XP)';
+      state.done.project = true; state.answers.project = {type, text}; save(); updateBadges();
+    });
+  })();
+
+  // REFLECTIONS (no XP)
+  (function(){
+    const r1=$('#r1'), r2=$('#r2'), r3=$('#r3'), res=$('#ref-result');
+    if(state.answers.ref){ r1.value=state.answers.ref.r1||''; r2.value=state.answers.ref.r2||''; r3.value=state.answers.ref.r3||''; }
+    $('#save-ref').addEventListener('click', ()=>{ state.answers.ref={r1:r1.value,r2:r2.value,r3:r3.value}; save(); res.style.display='inline-flex'; res.textContent='✔ Guardado'; setTimeout(()=>{res.style.display='none'}, 2000); });
+  })();
+
+  function updateBadges(){
+    const badgesEl = $('#badges');
+    // Simple heurística
+    const student = !!state.done.quiz;
+    const game = !!state.done.pack; // mini-juego completado
+    const interps = (state.done.chalA && state.done.chalB && state.done.chalC);
+    const artist = !!state.done.project;
+    const master = (student && game && interps && artist);
+    state.badges = {student, game, interps, artist, master};
+    $$(`#badges .card`).forEach((el,i)=>{
+      const flag = [student, game, interps, artist, master][i];
+      el.style.outline = flag ? '2px solid var(--ok)' : '1px solid #2a2e39';
+      el.style.boxShadow = flag ? '0 0 0 4px rgba(34,197,94,.15)' : 'none';
+    });
+    save();
+  }
+  updateBadges();
+
+  // Unlock CTA
+  unlock.addEventListener('click', ()=>{
+    if(state.xp >= XP_UNLOCK){ alert('🎩 Capítulo 2 desbloqueado: El Mago – El poder de la manifestación. (Este botón puede llevar a tu siguiente HTML.)'); }
+  });
+})();
+</script>
+<script>
+// Tabs & Lecture Stepper (separate state)
+(function(){
+  const $ = (s, r=document)=>r.querySelector(s); const $$=(s,r=document)=>Array.from(r.querySelectorAll(s));
+  const tabKey='curso-tarot-tab-v1'; const lecKey='curso-tarot-cap1-lecture-v1';
+  // Tabs
+  const tabsEl = $('#tabs'); const tabClase = $('#tab-clase'); const tabPract = $('#tab-practica');
+  function setTab(name){
+    $$('.tab', tabsEl).forEach(b=>b.classList.toggle('active', b.dataset.tab===name));
+    tabClase.classList.toggle('active', name==='clase');
+    tabPract.classList.toggle('active', name==='practica');
+    localStorage.setItem(tabKey, name);
+    window.scrollTo({top:0, behavior:'smooth'});
+  }
+  if(tabsEl){
+    tabsEl.addEventListener('click', (e)=>{
+      const b = e.target.closest('.tab'); if(!b) return; setTab(b.dataset.tab);
+    });
+    setTab(localStorage.getItem(tabKey)||'clase');
+  }
+
+  // Lecture stepper
+  const slides = $$('#lecture .slide');
+  const total = slides.length; const numEl=$('#slide-num'); const totEl=$('#slide-total'); const bar=$('#lecture-bar');
+  if(totEl) totEl.textContent = total;
+  function show(i){
+    const idx = Math.max(0, Math.min(total-1, i));
+    slides.forEach((s,k)=>s.classList.toggle('active', k===idx));
+    if(numEl) numEl.textContent = (idx+1);
+    if(bar) bar.style.width = (((idx+1)/total)*100).toFixed(1)+'%';
+    localStorage.setItem(lecKey, String(idx));
+    const active = $('#lecture .slide.active'); if(active){ active.scrollIntoView({behavior:'smooth', block:'start'}); }
+  }
+  let current = Number(localStorage.getItem(lecKey)||0); show(current);
+  $('#prev-slide')?.addEventListener('click', ()=>{ current = Math.max(0, current-1); show(current); });
+  $('#next-slide')?.addEventListener('click', ()=>{ current = Math.min(total-1, current+1); show(current); });
+  $$('#lecture .toc .pill').forEach(p=>p.addEventListener('click', ()=>{ current = Number(p.dataset.goto||0); show(current); }));
+  // Keyboard
+  document.addEventListener('keydown', (e)=>{ if(!$('#tab-clase').classList.contains('active')) return; if(e.key==='ArrowRight') {current=Math.min(total-1, current+1); show(current);} if(e.key==='ArrowLeft') {current=Math.max(0, current-1); show(current);} });
+})();
+</script>
+</body>
+</html>
